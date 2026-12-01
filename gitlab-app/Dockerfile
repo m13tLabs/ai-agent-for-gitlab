@@ -10,7 +10,7 @@
 # Typecheck
 # ---------------------------------------------------------------------------
 # renovate: datasource=docker depName=node versioning=docker
-FROM node:26.13.1-alpine AS typecheck
+FROM node:26.14.0-alpine AS typecheck
 
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -23,7 +23,7 @@ RUN npm run typecheck && npm test
 # ---------------------------------------------------------------------------
 # Runtime
 # ---------------------------------------------------------------------------
-FROM node:26.13.1-alpine
+FROM node:26.14.0-alpine
 
 ARG BUILD_DATE
 ARG APP_VERSION
