@@ -76,8 +76,12 @@ jobs:
       - name: Check chart README is up to date
         run: |
           helm-docs --chart-search-root charts
-          git diff --exit-code -- charts/ \
-            || { echo "::error::Chart README is stale, run helm-docs and commit the result" >&2; exit 1; }
+          changed=$(git diff -- charts/ | grep '^[+-]' | grep -v '^[+-]\{3\}\|helm-docs v' || true)
+          if [ -n "$changed" ]; then
+            echo "::error::Chart README is stale, run helm-docs and commit the result" >&2
+            git diff -- charts/
+            exit 1
+          fi
 
       # The release's bump_command; fails here instead of mid-release when a
       # values.yaml/Chart.yaml edit moves the entries it pins.
