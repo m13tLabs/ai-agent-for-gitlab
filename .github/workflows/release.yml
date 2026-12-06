@@ -118,9 +118,10 @@ jobs:
         run: |
           helm package charts/ai-agent-for-gitlab
           # Guards that scripts/pin-release-version.sh ran in the release commit.
-          helm show chart ./*.tgz | grep -qx "appVersion: \"\?${VERSION}\"\?"
+          chart_info="$(helm show chart ./*.tgz)"
+          grep -qx "appVersion: \"\?${VERSION}\"\?" <<< "$chart_info"
           if [ -n "$CHART_VERSION" ]; then
-            helm show chart ./*.tgz | grep -qx "version: ${CHART_VERSION}"
+            grep -qx "version: ${CHART_VERSION}" <<< "$chart_info"
           fi
 
       - name: Login to GitHub Container Registry
