@@ -77,10 +77,10 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 
 # opencode 2 CLI (server support, multi-provider models). Pinned here so
 # Renovate's Dockerfile _VERSION manager bumps it. Its postinstall picks the
-# native binary for the platform.
+# native binary for the platform; npm blocks install scripts unless allowed.
 # renovate: datasource=npm depName=@opencode/cli versioning=npm
 ARG OPENCODE_VERSION=2.4.6
-RUN npm install -g --no-audit --no-fund "@opencode/cli@${OPENCODE_VERSION}" \
+RUN npm install -g --no-audit --no-fund --allow-scripts=@opencode/cli "@opencode/cli@${OPENCODE_VERSION}" \
  && opencode --version
 
 # Model catalog from build time, for air-gapped runners. With
